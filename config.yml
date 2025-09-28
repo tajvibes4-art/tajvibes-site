@@ -1,0 +1,20 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "news"
+    label: "الأخبار"
+    files:
+      - file: "content/news.json"
+        label: "قائمة الأخبار"
+        name: "news_list"
+        fields:
+          - {label: "الأخبار", name: "posts", widget: "list", fields: [
+              {label: "العنوان", name: "title", widget: "string"},
+              {label: "التاريخ", name: "date", widget: "datetime"},
+              {label: "النص", name: "body", widget: "markdown"}
+            ]}
